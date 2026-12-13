@@ -10,7 +10,7 @@ export default function AboutPanel({ t }: PanelProps) {
       </p>
 
       {/* the opening paragraph reads as a lead-in; the rest as body text */}
-      <p className="mt-8 font-display text-xl leading-9 text-ink sm:text-[1.4rem] sm:leading-10">{first}</p>
+      <p className="mt-8 text-xl leading-9 text-ink sm:text-[1.4rem] sm:leading-10">{first}</p>
 
       <div className="mt-6 space-y-5 text-[17px] leading-8 text-ink-2">
         {rest.map((paragraph, i) => (

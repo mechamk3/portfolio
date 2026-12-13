@@ -73,7 +73,7 @@ export default async function HrisCaseStudy({
               {t.title}
             </h1>
 
-            <p className="mt-7 max-w-3xl font-display text-xl leading-9 text-ink-2 sm:text-[1.4rem] sm:leading-10">{t.lead}</p>
+            <p className="mt-7 max-w-3xl text-xl leading-9 text-ink-2 sm:text-[1.4rem] sm:leading-10">{t.lead}</p>
 
             {/* facts strip */}
             <dl className="mt-12 grid gap-x-12 border-y border-line sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">

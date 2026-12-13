@@ -3,10 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-clash), var(--font-persian), ui-sans-serif, system-ui, sans-serif;
-  --font-fa: var(--font-persian), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-clash), var(--font-persian), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-persian), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-clash), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  --font-fa: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-clash), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
 
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -204,24 +204,16 @@ body {
   animation-delay: 0.12s;
 }
 
-.hero-rise-later {
-  animation-delay: 0.22s;
-}
-
 .hero-name {
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 0.86;
-  font-size: calc(clamp(2rem, 11.4cqi, 12.5rem) + 3px);
+  font-size: calc(clamp(2rem, 9.85cqi, 12.5rem) + 3px);
 }
 
 .hero-name span {
   display: block;
   white-space: nowrap;
-}
-
-[dir="ltr"] .hero-name {
-  font-size: calc(clamp(2rem, 9.85cqi, 12.5rem) + 3px);
 }
 
 .hero-ground {
@@ -255,6 +247,15 @@ body {
 :root[data-theme="light"] .hero-ground-grain {
   opacity: 0.28;
   mix-blend-mode: multiply;
+}
+
+.work-ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--canvas);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -301,22 +302,26 @@ body {
   background: var(--accent);
 }
 
-/* ---------- Persian: headings set bolder, and never letter-spaced (it breaks the joins) ---------- */
+/* ---------- Persian: Dana for headings, at the same weight as before ---------- */
 [dir="rtl"] .font-display {
-  font-family: var(--font-persian), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
 }
 
 [dir="rtl"] .hero-name {
-  font-family: var(--font-persian), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0;
   font-weight: 900;
-  line-height: 0.95;
-  font-size: calc(clamp(2rem, 11.4cqi, 12.5rem) + 3px);
+  display: grid;
+  /* Wider than the first line so the second line, starting from the opposite side, only partly crosses it. */
+  width: 7.2em;
+  max-width: 100%;
+  margin-inline: auto;
+  justify-items: start;
 }
 
-[dir="rtl"] p.font-display {
-  font-weight: 400;
+[dir="rtl"] .hero-name span:last-child {
+  justify-self: end;
 }
 
 [dir="rtl"] .tracking-tight {

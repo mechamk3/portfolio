@@ -71,7 +71,10 @@ export default function NavLinks({
   return (
     <>
       {/* ---------- desktop ---------- */}
-      <nav aria-label={menuLabel} className="hidden md:block">
+      <nav
+        aria-label={menuLabel}
+        className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
+      >
         <ul className="flex items-center gap-7 lg:gap-9">
           {items.map(({ id, label }) => (
             <li key={id}>

@@ -34,7 +34,7 @@ export default async function ProjectsPage({
           <h1 className="mt-10 font-display text-5xl font-medium tracking-tight text-ink sm:text-7xl">
             {t.projects.heading}
           </h1>
-          <p className="mt-6 max-w-2xl font-display text-xl leading-9 text-ink-2 sm:text-2xl sm:leading-10">
+          <p className="mt-6 max-w-2xl text-xl leading-9 text-ink-2 sm:text-2xl sm:leading-10">
             {t.projects.intro}
           </p>
         </section>

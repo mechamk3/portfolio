@@ -25,7 +25,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
   return (
     <header className="relative sticky top-0 z-40 bg-canvas">
-      <div className="mx-auto flex h-16 w-full items-center gap-3 px-5 sm:h-20 sm:px-8 lg:px-16">
+      <div className="relative mx-auto flex h-16 w-full items-center gap-3 px-5 sm:h-20 sm:px-8 lg:px-16">
         <Link
           href={`/${locale}`}
           className="whitespace-nowrap font-display text-lg font-semibold tracking-tight text-ink transition-opacity hover:opacity-60 sm:text-xl"

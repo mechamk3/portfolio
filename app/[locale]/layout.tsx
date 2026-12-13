@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { fontClassName, fontStyle } from "@/lib/fonts";
+import { fontClassName } from "@/lib/fonts";
 
 import { getDictionary, isLocale } from "@/lib/i18n";
 import ThemeProvider from "@/components/providers/ThemeProvider";
@@ -46,7 +46,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={fontClassName}
-      style={fontStyle}
     >
       <body
         className={`flex min-h-dvh flex-col bg-canvas text-ink antialiased ${isFa ? "font-fa" : "font-sans"}`}

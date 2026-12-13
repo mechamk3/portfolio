@@ -21,10 +21,11 @@ export default async function Home({
     <main>
       <Hero t={t} />
 
+      <HomeSection id="work" label={t.projects.label} grain>
+        <WorkPanel {...panel} />
+      </HomeSection>
+
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <HomeSection id="work" label={t.projects.label}>
-          <WorkPanel {...panel} />
-        </HomeSection>
         <HomeSection id="about" label={t.about.label}>
           <AboutPanel {...panel} />
         </HomeSection>

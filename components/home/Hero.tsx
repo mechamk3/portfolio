@@ -23,15 +23,6 @@ export default function Hero({ t }: { t: Dictionary }) {
           <span>{first}</span>
           {last ? <span className="text-end">{last}</span> : null}
         </h1>
-
-        <p className="hero-rise hero-rise-later mt-[3.2cqi] text-[2cqi] leading-[1.35] text-ink-2">
-          {t.home.tagline.map((line, i) => (
-            <span key={i}>
-              {i > 0 && <br />}
-              {line}
-            </span>
-          ))}
-        </p>
       </div>
     </section>
   );
