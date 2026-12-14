@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { locales, type Locale } from "@/lib/i18n";
+import { writeLocaleCookie } from "@/lib/locale-preference";
 
 /**
  * How each language appears in the menu. To add a language: add it to
@@ -14,10 +15,6 @@ const names: Record<Locale, { short: string; full: string; font: string }> = {
   en: { short: "EN", full: "English", font: "font-sans" },
   fa: { short: "فا", full: "فارسی", font: "font-fa" },
 };
-
-function setLocaleCookie(locale: Locale) {
-  document.cookie = `locale=${locale};path=/;max-age=31536000;samesite=lax`;
-}
 
 /** Language menu: a globe button showing the current language, opening a list of all of them. */
 export default function LanguageSwitcher() {
@@ -86,7 +83,7 @@ export default function LanguageSwitcher() {
                   lang={locale}
                   aria-current={isCurrent ? "true" : undefined}
                   onClick={() => {
-                    setLocaleCookie(locale);
+                    writeLocaleCookie(locale);
                     setOpen(false);
                   }}
                   className={`flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:-outline-offset-2 ${font} ${

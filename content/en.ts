@@ -35,7 +35,7 @@ const en = {
     },
     items: [
       {
-        name: "HRIS — Human Resources Information System",
+        name: "HR Information System",
         slug: "hris",
         detailsReady: true,
         cover: "/projects/hris/admin-home.webp",
@@ -60,7 +60,7 @@ const en = {
         stack: ["PostgreSQL", "Python", "FastAPI", "TypeScript", "React", "Vite", "Ant Design"],
       },
       {
-        name: "Spoola: a Self-Hosted Music Radio",
+        name: "Spoola",
         slug: "spoola",
         status: "In development",
         tone: "pilot",
@@ -105,7 +105,7 @@ const en = {
     cta: "Say hello",
     channelsLabel: "Direct lines",
     channels: {
-      email: { label: "Email", value: "mohammadjavadtolou@gmail.com", note: "" },
+      email: { label: "Email", value: "mohammadjavadtolou@gmail.com", note: "", copy: "Copy email address", copied: "Copied" },
       github: { label: "GitHub", value: "@mechamk3", note: "" },
       linkedin: { label: "LinkedIn", value: "in/mohammadjavadtolou", note: "" },
     },

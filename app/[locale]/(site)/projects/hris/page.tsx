@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, localeStaticParams } from "@/lib/i18n";
 import { MergeArrows, DeployNode, DeployConnector } from "@/components/case-study/Diagrams"
 import { DatabaseIcon, InfoIcon } from "@/components/icons/misc";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -12,6 +12,10 @@ import Screenshot from "@/components/case-study/Screenshot";
 import { getHrisContent } from "@/content/hris";
 import LightboxRoot from "@/components/case-study/Lightbox";
 import RoleTabs from "@/components/case-study/RoleTabs";
+
+export function generateStaticParams() {
+  return localeStaticParams();
+}
 
 export async function generateMetadata({
   params,

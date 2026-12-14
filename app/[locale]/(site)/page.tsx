@@ -1,11 +1,15 @@
 import { notFound } from "next/navigation";
 
-import { getDictionary, isLocale, monoClass } from "@/lib/i18n";
+import { getDictionary, isLocale, localeStaticParams, monoClass } from "@/lib/i18n";
 import Hero from "@/components/home/Hero";
 import HomeSection from "@/components/home/HomeSection";
 import WorkPanel from "@/components/home/panels/WorkPanel";
 import AboutPanel from "@/components/home/panels/AboutPanel";
 import ContactPanel from "@/components/home/panels/ContactPanel";
+
+export function generateStaticParams() {
+  return localeStaticParams();
+}
 
 export default async function Home({
   params,
@@ -21,18 +25,15 @@ export default async function Home({
     <main>
       <Hero t={t} />
 
-      <HomeSection id="work" label={t.projects.label} grain>
+      <HomeSection id="work" label={t.projects.label} glow="end">
         <WorkPanel {...panel} />
       </HomeSection>
-
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <HomeSection id="about" label={t.about.label}>
-          <AboutPanel {...panel} />
-        </HomeSection>
-        <HomeSection id="contact" label={t.contact.label}>
-          <ContactPanel {...panel} />
-        </HomeSection>
-      </div>
+      <HomeSection id="about" label={t.about.label} glow="start">
+        <AboutPanel {...panel} />
+      </HomeSection>
+      <HomeSection id="contact" label={t.contact.label} glow="end">
+        <ContactPanel {...panel} />
+      </HomeSection>
     </main>
   );
 }

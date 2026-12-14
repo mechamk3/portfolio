@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { fontClassName } from "@/lib/fonts";
 
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { defaultLocale, getDictionary, isLocale, localeStaticParams } from "@/lib/i18n";
+import RememberLocale from "@/components/RememberLocale";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import "../globals.css";
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "fa" }];
+  return localeStaticParams();
 }
 
 export async function generateMetadata({
@@ -35,8 +35,11 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const { locale: raw } = await params;
+  // An unknown segment such as /abc still matches this layout. Don't call
+  // notFound() here: this file is the root layout, and that call skips our
+  // 404 and throws under `output: "export"`. The page renders the 404 instead.
+  const locale = isLocale(raw) ? raw : defaultLocale;
   const isFa = locale === "fa";
 
   return (
@@ -48,9 +51,12 @@ export default async function LocaleLayout({
       className={fontClassName}
     >
       <body
-        className={`flex min-h-dvh flex-col bg-canvas text-ink antialiased ${isFa ? "font-fa" : "font-sans"}`}
+        className={`relative flex min-h-dvh flex-col bg-canvas text-ink antialiased ${isFa ? "font-fa" : "font-sans"}`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <RememberLocale locale={raw} />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

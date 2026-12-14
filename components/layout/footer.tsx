@@ -4,8 +4,8 @@ export default function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
 
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <footer className="chrome relative border-t">
+      <div className="relative z-1 mx-auto flex min-h-16 w-full flex-col justify-center gap-2 px-5 py-4 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-0 lg:px-16">
         <p>{t.footer.rights}</p>
         <p>{locale === "en" ? `v${t.footer.ver}` : t.footer.ver}</p>
       </div>

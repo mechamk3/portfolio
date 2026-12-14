@@ -81,8 +81,10 @@ export default function NavLinks({
               <Link
                 href={hrefFor(id)}
                 aria-current={active === id ? "true" : undefined}
-                className={`text-[15px] text-ink transition-opacity hover:opacity-55 ${
-                  active === id ? "opacity-100" : "opacity-90"
+                className={`relative text-sm transition-colors hover:text-ink ${
+                  active === id
+                    ? "text-ink after:absolute after:inset-x-0 after:-bottom-2 after:h-px after:bg-ink"
+                    : "text-ink-2"
                 }`}
               >
                 {label}
@@ -110,16 +112,16 @@ export default function NavLinks({
         <nav
           id="mobile-nav"
           aria-label={menuLabel}
-          className="absolute inset-x-0 top-full bg-canvas motion-safe:animate-[lb-fade_0.18s_ease-out] md:hidden"
+          className="chrome absolute inset-x-0 top-full border-b motion-safe:animate-[lb-fade_0.18s_ease-out] md:hidden"
         >
-          <ul className="mx-auto w-full px-5 py-2 sm:px-8">
+          <ul className="relative z-1 mx-auto w-full px-5 py-2 sm:px-8">
             {items.map(({ id, label }) => (
-              <li key={id}>
+              <li key={id} className="border-b border-line last:border-b-0">
                 <Link
                   href={hrefFor(id)}
                   onClick={() => setOpen(false)}
                   aria-current={active === id ? "true" : undefined}
-                  className={`block py-3 font-display text-2xl text-ink ${active === id ? "opacity-100" : "opacity-80"}`}
+                  className={`block py-3.5 text-base ${active === id ? "text-ink" : "text-ink-2"}`}
                 >
                   {label}
                 </Link>

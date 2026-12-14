@@ -116,11 +116,33 @@ body {
   border: 2px solid var(--canvas);
 }
 
-/* ---------- header ---------- */
-.glass {
-  background: color-mix(in srgb, var(--canvas) 88%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+/* ---------- header and footer: warm paper, same grain as the page ---------- */
+.chrome {
+  isolation: isolate;
+  background-color: #141311;
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.chrome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: screen;
+}
+
+:root[data-theme="light"] .chrome {
+  background-color: #f3efe6;
+  border-color: rgb(20 18 14 / 0.1);
+}
+
+:root[data-theme="light"] .chrome::before {
+  opacity: 0.32;
+  mix-blend-mode: multiply;
 }
 
 /* ---------- margin note ---------- */
@@ -216,26 +238,65 @@ body {
   white-space: nowrap;
 }
 
-.hero-ground {
+/* One field for the whole page. The light lives in the hero and settles
+   before the next section, so the join is space, not a rule or a shadow band. */
+.page-ground {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 60% at 8% -12%, rgb(255 236 214 / 0.11), transparent 56%),
-    radial-gradient(ellipse 42% 36% at 100% 115%, rgb(160 178 194 / 0.08), transparent 60%),
-    linear-gradient(180deg, #161614 0%, #0c0c0c 48%, #090909 100%);
+    radial-gradient(ellipse 72% 26rem at 6% -6rem, rgb(255 236 214 / 0.11), transparent 62%),
+    radial-gradient(ellipse 38% 18rem at 100% 32rem, rgb(160 178 194 / 0.07), transparent 66%),
+    linear-gradient(180deg, #161614 0, #161614 5rem, #0c0c0c 46rem, #0c0c0c 100%);
 }
 
-:root[data-theme="light"] .hero-ground {
+:root[data-theme="light"] .page-ground {
   background:
-    radial-gradient(ellipse 70% 50% at 0% -8%, rgb(255 255 255 / 0.9), transparent 60%),
-    radial-gradient(ellipse 40% 36% at 100% 110%, rgb(20 18 14 / 0.05), transparent 64%),
-    linear-gradient(180deg, #f7f6f3 0%, #f2f2f0 55%, #e8e7e3 100%);
+    radial-gradient(ellipse 68% 24rem at 0% -6rem, rgb(255 255 255 / 0.92), transparent 62%),
+    radial-gradient(ellipse 36% 16rem at 100% 30rem, rgb(20 18 14 / 0.03), transparent 68%),
+    linear-gradient(180deg, #f7f6f3 0, #f7f6f3 5rem, #f2f2f0 46rem, #f2f2f0 100%);
 }
 
-.hero-ground-grain {
+/* Alternating side light. A circle, not a band fitted to the section:
+   its center stays on the section and the falloff continues past it. */
+.section-glow {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  width: min(72vw, 46rem);
+  height: min(72vw, 46rem);
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 68%);
+}
+
+.section-glow-start {
+  inset-inline-start: calc(min(72vw, 46rem) * -0.32);
+}
+
+.section-glow-end {
+  inset-inline-end: calc(min(72vw, 46rem) * -0.32);
+}
+
+.section-glow-warm {
+  --glow: rgb(255 228 196 / 0.16);
+}
+
+.section-glow-cool {
+  --glow: rgb(168 190 210 / 0.15);
+}
+
+:root[data-theme="light"] .section-glow-warm {
+  --glow: rgb(255 226 196 / 0.55);
+}
+
+:root[data-theme="light"] .section-glow-cool {
+  --glow: rgb(186 204 216 / 0.42);
+}
+
+.page-ground-grain {
   position: absolute;
   inset: -20%;
   opacity: 0.16;
@@ -244,18 +305,21 @@ body {
   mix-blend-mode: screen;
 }
 
-:root[data-theme="light"] .hero-ground-grain {
+:root[data-theme="light"] .page-ground-grain {
   opacity: 0.28;
   mix-blend-mode: multiply;
 }
 
-.work-ground {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--canvas);
+.work-card {
+  background-image:
+    radial-gradient(ellipse 130% 78% at 50% 0%, rgb(255 228 196 / 0.2), transparent 70%),
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgb(160 184 204 / 0.14), transparent 72%);
+}
+
+:root[data-theme="light"] .work-card {
+  background-image:
+    radial-gradient(ellipse 130% 78% at 50% 0%, rgb(255 232 206 / 0.9), transparent 72%),
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgb(186 204 216 / 0.45), transparent 74%);
 }
 
 @media (prefers-reduced-motion: reduce) {

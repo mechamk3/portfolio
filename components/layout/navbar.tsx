@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { SECTION_IDS } from "@/lib/site";
+import HeaderFrame from "@/components/layout/HeaderFrame";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import NavLinks from "@/components/layout/NavLinks";
@@ -24,8 +25,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const items = SECTION_IDS.map((id) => ({ id, label: labels[id] }));
 
   return (
-    <header className="relative sticky top-0 z-40 bg-canvas">
-      <div className="relative mx-auto flex h-16 w-full items-center gap-3 px-5 sm:h-20 sm:px-8 lg:px-16">
+    <HeaderFrame>
+      <div className="relative z-1 mx-auto flex h-16 w-full items-center gap-3 px-5 sm:px-8 lg:px-16">
         <Link
           href={`/${locale}`}
           className="whitespace-nowrap font-display text-lg font-semibold tracking-tight text-ink transition-opacity hover:opacity-60 sm:text-xl"
@@ -39,6 +40,6 @@ export default function Navbar({ locale }: { locale: Locale }) {
           <ThemeToggle variant="swap" />
         </div>
       </div>
-    </header>
+    </HeaderFrame>
   );
 }
