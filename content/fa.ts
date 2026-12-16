@@ -7,14 +7,12 @@ const fa: Dictionary = {
     description:
       "مهندس نرم‌افزار؛ ساختن وب‌اپلیکیشن‌های سریع و قابل اعتماد با تایپ‌اسکریپت، ری‌اکت و نکست.",
   },
-  nav: { menu: "منو", home: "خانه", projects: "نمونه‌کارها", about: "درباره من", contact: "تماس" },
+  nav: { menu: "منو", home: "خانه", projects: "پروژه‌ها", about: "درباره", contact: "تماس" },
   footer: { rights: "© ۱۴۰۵ محمدجواد طلوع - تمامی حقوق محفوظ است.", ver: "۱.۰.۰" },
   home: {
     status: "آماده‌ی فرصت‌های جدید",
-    name: "محمدجواد طلوع",
+    name: "مـحـمـدجـواد طـلـوع",
     role: "مهندس نرم‌افزار",
-    tagline:
-      "ایده‌ها رو به نرم‌افزار تبدیل می‌کنم؛ از طراحی سیستم و ساختار اون گرفته تا ساخت رابط کاربری و شکل دادن به تجربه‌ی کاربر.",
     viewWork: "مشاهده نمونه‌کار",
     contactMe: "تماس با من",
     stackLabel: "تکنولوژی‌ هایی که استفاده می‌کنم",
@@ -38,7 +36,7 @@ const fa: Dictionary = {
     },
     items: [
       {
-        name: "سیستم اطلاعات منابع انسانی — HRIS",
+        name: "HR Information System",
         slug: "hris",
         detailsReady: true,
         cover: "/projects/hris/admin-home.webp",
@@ -107,7 +105,7 @@ const fa: Dictionary = {
     cta: "ارسال ایمیل",
     channelsLabel: "راه‌های ارتباطی",
     channels: {
-      email: { label: "ایمیل", value: "mohammadjavadtolou@gmail.com", note: "" },
+      email: { label: "ایمیل", value: "mohammadjavadtolou@gmail.com", note: "", copy: "کپی آدرس ایمیل", copied: "کپی شد" },
       github: { label: "گیت‌هاب", value: "@mechamk3", note: "" },
       linkedin: { label: "لینکدین", value: "in/mohammadjavadtolou", note: "" },
     },

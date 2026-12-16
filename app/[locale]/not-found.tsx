@@ -1,11 +1,15 @@
-import Link from "next/link";
 import { headers } from "next/headers";
-import { defaultLocale, getDictionary, isLocale, monoClass, type Locale } from "@/lib/i18n";
+import NotFoundScreen from "@/components/NotFoundScreen";
+import { defaultLocale, getDictionary, isLocale, type Locale } from "@/lib/i18n";
+import { readLocaleCookie } from "@/lib/locale-preference";
 
 async function resolveLocale(): Promise<Locale> {
   try {
-    const raw = (await headers()).get("x-locale") ?? "";
-    if (isLocale(raw)) return raw;
+    const h = await headers();
+    const tagged = h.get("x-locale") ?? "";
+    if (isLocale(tagged)) return tagged;
+    const saved = readLocaleCookie(h.get("cookie") ?? "");
+    if (saved) return saved;
   } catch {
     // no request scope during build-time prerender → fall back
   }
@@ -14,30 +18,9 @@ async function resolveLocale(): Promise<Locale> {
 
 export async function generateMetadata() {
   const t = getDictionary(await resolveLocale());
-  return { title: t.notFound, robots: { index: false } };
+  return { title: t.notFound.code, robots: { index: false } };
 }
 
 export default async function NotFound() {
-  const locale = await resolveLocale();
-  const t = getDictionary(locale);
-
-  return (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <div className="animate-rise relative flex flex-col items-center">
-
-        <p className="font-display text-8xl font-medium tracking-tight text-ink sm:text-9xl">
-          {t.notFound.code}
-        </p>
-
-        <p className="mt-5 max-w-sm text-balance text-lg leading-8 text-ink-2">{t.notFound.text}</p>
-
-        <Link
-          href={`/${locale}`}
-          className="btn btn-primary mt-10"
-        >
-          {t.notFound.home}
-        </Link>
-      </div>
-    </main>
-  );
+  return <NotFoundScreen locale={await resolveLocale()} />;
 }

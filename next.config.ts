@@ -12,8 +12,11 @@ import type { NextConfig } from "next";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio";
 
 const nextConfig: NextConfig = {
-  // Static HTML export — produces a fully static `out/` folder.
-  output: "export",
+  // Static HTML export for production. Left off in `next dev`: with
+  // `output: "export"`, the dev server throws when a dynamic route is opened
+  // with a param that `generateStaticParams()` did not list, instead of
+  // rendering the 404.
+  ...(process.env.NODE_ENV === "development" ? {} : { output: "export" as const }),
   // Each route becomes `/route/index.html` — friendlier for static hosts.
   trailingSlash: true,
   // GitHub Pages cannot run the Next.js image optimizer.

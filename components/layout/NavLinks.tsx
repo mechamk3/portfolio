@@ -71,17 +71,20 @@ export default function NavLinks({
   return (
     <>
       {/* ---------- desktop ---------- */}
-      <nav aria-label={menuLabel} className="hidden md:block">
-        <ul className="flex items-center gap-7">
+      <nav
+        aria-label={menuLabel}
+        className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
+      >
+        <ul className="flex items-center gap-7 lg:gap-9">
           {items.map(({ id, label }) => (
             <li key={id}>
               <Link
                 href={hrefFor(id)}
                 aria-current={active === id ? "true" : undefined}
-                className={`text-[15px] underline decoration-2 underline-offset-8 transition-colors ${
+                className={`relative text-sm transition-colors hover:text-ink ${
                   active === id
-                    ? "text-ink decoration-accent"
-                    : "text-ink-2 decoration-transparent hover:text-ink"
+                    ? "text-ink after:absolute after:inset-x-0 after:-bottom-2 after:h-px after:bg-ink"
+                    : "text-ink-2"
                 }`}
               >
                 {label}
@@ -98,7 +101,7 @@ export default function NavLinks({
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen((o) => !o)}
-        className="order-last flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink-2 transition-colors hover:border-line-strong hover:text-ink md:hidden"
+        className="order-last flex size-9 shrink-0 items-center justify-center text-ink transition-opacity hover:opacity-55 md:hidden"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className="size-5" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
@@ -109,16 +112,16 @@ export default function NavLinks({
         <nav
           id="mobile-nav"
           aria-label={menuLabel}
-          className="absolute inset-x-0 top-full border-b border-line bg-canvas motion-safe:animate-[lb-fade_0.18s_ease-out] md:hidden"
+          className="chrome absolute inset-x-0 top-full border-b motion-safe:animate-[lb-fade_0.18s_ease-out] md:hidden"
         >
-          <ul className="mx-auto w-full max-w-6xl divide-y divide-line px-5 py-1 sm:px-8">
+          <ul className="relative z-1 mx-auto w-full px-5 py-2 sm:px-8">
             {items.map(({ id, label }) => (
-              <li key={id}>
+              <li key={id} className="border-b border-line last:border-b-0">
                 <Link
                   href={hrefFor(id)}
                   onClick={() => setOpen(false)}
                   aria-current={active === id ? "true" : undefined}
-                  className={`block py-3.5 font-display text-xl ${active === id ? "text-accent" : "text-ink"}`}
+                  className={`block py-3.5 text-base ${active === id ? "text-ink" : "text-ink-2"}`}
                 >
                   {label}
                 </Link>

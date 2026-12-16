@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, localeStaticParams } from "@/lib/i18n";
 import { MergeArrows, DeployNode, DeployConnector } from "@/components/case-study/Diagrams"
 import { DatabaseIcon, InfoIcon } from "@/components/icons/misc";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -12,6 +12,10 @@ import Screenshot from "@/components/case-study/Screenshot";
 import { getHrisContent } from "@/content/hris";
 import LightboxRoot from "@/components/case-study/Lightbox";
 import RoleTabs from "@/components/case-study/RoleTabs";
+
+export function generateStaticParams() {
+  return localeStaticParams();
+}
 
 export async function generateMetadata({
   params,
@@ -73,7 +77,7 @@ export default async function HrisCaseStudy({
               {t.title}
             </h1>
 
-            <p className="mt-7 max-w-3xl font-display text-xl leading-9 text-ink-2 sm:text-[1.4rem] sm:leading-10">{t.lead}</p>
+            <p className="mt-7 max-w-3xl text-xl leading-9 text-ink-2 sm:text-[1.4rem] sm:leading-10">{t.lead}</p>
 
             {/* facts strip */}
             <dl className="mt-12 grid gap-x-12 border-y border-line sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
