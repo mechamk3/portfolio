@@ -7,7 +7,7 @@ const en = {
       "Software engineer building fast, reliable web applications with TypeScript, React and Next.js.",
   },
   nav: { menu: "Menu", home: "Home", projects: "Projects", about: "About", contact: "Contact" },
-  footer: { rights: "© 2026 MohammadJavad Tolou - All rights reserved.", ver: "1.0.0" },
+  footer: { rights: "© 2026 MohammadJavad Tolou - All rights reserved.", ver: "1.1.0" },
   home: {
     status: "Open to new opportunities",
     name: "MohammadJavad Tolou",
