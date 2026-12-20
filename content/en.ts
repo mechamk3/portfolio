@@ -12,6 +12,7 @@ const en = {
     status: "Open to new opportunities",
     name: "MohammadJavad Tolou",
     role: "Software Engineer",
+    illustration: "Placeholder",
     viewWork: "View my work",
     contactMe: "Get in touch",
     stackLabel: "What I work with",

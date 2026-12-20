@@ -13,6 +13,7 @@ const fa: Dictionary = {
     status: "آماده‌ی فرصت‌های جدید",
     name: "مـحـمـدجـواد طـلـوع",
     role: "مهندس نرم‌افزار",
+    illustration: "Placeholder",
     viewWork: "مشاهده نمونه‌کار",
     contactMe: "تماس با من",
     stackLabel: "تکنولوژی‌ هایی که استفاده می‌کنم",
