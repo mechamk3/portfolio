@@ -3,10 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-clash), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
-  --font-fa: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-clash), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  --font-fa: var(--font-poppins), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-poppins), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
 
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -366,14 +366,15 @@ body {
   background: var(--accent);
 }
 
-/* ---------- Persian: Dana for headings, at the same weight as before ---------- */
+/* ---------- Persian: Dana for headings, at the same weight as before.
+   Poppins stays first so Latin in those headings still uses the English face. ---------- */
 [dir="rtl"] .font-display {
-  font-family: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-poppins), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
 }
 
 [dir="rtl"] .hero-name {
-  font-family: var(--font-dana), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-poppins), var(--font-dana), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0;
   font-weight: 900;
   display: grid;

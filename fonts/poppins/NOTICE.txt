@@ -1,0 +1,6 @@
+Poppins
+Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+https://fonts.google.com/specimen/Poppins
+
+Self-hosted latin files so the site does not call a font CDN.
+Licensed under the SIL Open Font License, Version 1.1.
