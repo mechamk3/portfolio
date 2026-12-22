@@ -39,7 +39,7 @@ const en = {
         name: "HR Information System",
         slug: "hris",
         detailsReady: true,
-        cover: "/projects/hris/admin-home.webp",
+        device: "laptop",
         badge: "In production — 100–150 employees",
         status: "In production",
         tone: "ok",
@@ -53,6 +53,7 @@ const en = {
       {
         name: "SMS Gateway",
         slug: "smsGateway",
+        device: "laptop",
         status: "In production",
         tone: "ok",
         kind: "work",
@@ -63,6 +64,7 @@ const en = {
       {
         name: "Spoola",
         slug: "spoola",
+        device: "both",
         status: "In development",
         tone: "pilot",
         kind: "personal",

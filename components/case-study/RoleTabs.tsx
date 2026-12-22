@@ -26,7 +26,7 @@ export default function RoleTabs({ label, roles }: { label: string; roles: Role[
             aria-selected={active === i}
             onClick={() => setActive(i)}
             className={`shrink-0 whitespace-nowrap rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${active === i
-              ? "bg-ink text-canvas shadow-sm"
+              ? "bg-accent text-on-accent shadow-sm"
               : "text-ink-2 hover:bg-surface-2 hover:text-ink"
               }`}
           >

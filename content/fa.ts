@@ -40,7 +40,7 @@ const fa: Dictionary = {
         name: "HR Information System",
         slug: "hris",
         detailsReady: true,
-        cover: "/projects/hris/admin-home.webp",
+        device: "laptop",
         badge: "در حال استفاده‌ی عملیاتی — ۱۰۰ تا ۱۵۰ کارمند",
         status: "در حال استفاده‌ی عملیاتی",
         tone: "ok",
@@ -54,6 +54,7 @@ const fa: Dictionary = {
       {
         name: "SMS Gateway",
         slug: "smsGateway",
+        device: "laptop",
         status: "در حال استفاده‌ی عملیاتی",
         tone: "ok",
         kind: "work",
@@ -64,6 +65,7 @@ const fa: Dictionary = {
       {
         name: "Spoola",
         slug: "spoola",
+        device: "both",
         status: "در حال توسعه",
         tone: "pilot",
         kind: "personal",

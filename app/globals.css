@@ -19,6 +19,7 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
 
   --color-sc-magnifier: var(--sc-magnifier);
 
@@ -30,6 +31,14 @@
   --shadow-lift: var(--sh-lift);
 }
 
+/* Signature: #207bff, #4ea5ff, #f5f7fa — same accent in both themes.
+   Status greens/ambers/reds stay separate. */
+:root {
+  --blue: #207bff;
+  --blue-bright: #4ea5ff;
+  --paper: #f5f7fa;
+}
+
 /* ---------- dark is the base: near-black field, light gray type ---------- */
 :root {
   color-scheme: dark;
@@ -38,12 +47,13 @@
   --surface-2: #1c1c1c;
   --line: #262626;
   --line-strong: #3a3a3a;
-  --ink: #e4e4e2;
+  --ink: var(--paper);
   --ink-2: #c2c2c0;
   --ink-3: #8d8d8a;
-  --accent: #f4f4f2;
-  --accent-strong: #ffffff;
-  --accent-soft: rgb(244 244 242 / 0.08);
+  --accent: var(--blue);
+  --accent-strong: var(--blue-bright);
+  --accent-soft: rgb(32 123 255 / 0.16);
+  --on-accent: #0c0c0c;
 
   --sc-magnifier: #0c0c0c;
 
@@ -58,7 +68,7 @@
 /* ---------- light: the same editorial system, inverted ---------- */
 :root[data-theme="light"] {
   color-scheme: light;
-  --canvas: #f2f2f0;
+  --canvas: var(--paper);
   --surface: #ffffff;
   --surface-2: #e7e7e4;
   --line: #dededb;
@@ -66,9 +76,10 @@
   --ink: #111111;
   --ink-2: #3a3a3a;
   --ink-3: #6d6d6a;
-  --accent: #111111;
-  --accent-strong: #000000;
-  --accent-soft: rgb(17 17 17 / 0.06);
+  --accent: var(--blue);
+  --accent-strong: var(--blue-bright);
+  --accent-soft: rgb(32 123 255 / 0.1);
+  --on-accent: #111111;
 
   --sc-magnifier: #111111;
 
@@ -92,7 +103,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: var(--canvas);
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -116,11 +127,11 @@ body {
   border: 2px solid var(--canvas);
 }
 
-/* ---------- header and footer: warm paper, same grain as the page ---------- */
+/* ---------- header and footer: same grain as the page ---------- */
 .chrome {
   isolation: isolate;
-  background-color: #141311;
-  border-color: rgb(255 255 255 / 0.08);
+  background-color: #141414;
+  border-color: rgb(78 165 255 / 0.12);
 }
 
 .chrome::before {
@@ -136,8 +147,8 @@ body {
 }
 
 :root[data-theme="light"] .chrome {
-  background-color: #f3efe6;
-  border-color: rgb(20 18 14 / 0.1);
+  background-color: #f5f7fa;
+  border-color: rgb(32 123 255 / 0.12);
 }
 
 :root[data-theme="light"] .chrome::before {
@@ -150,6 +161,38 @@ body {
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: var(--ink-3);
+}
+
+/* ---------- home section kicker: a quiet chapter mark ---------- */
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 2.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.section-kicker-dash {
+  display: block;
+  flex-shrink: 0;
+  width: 22px;
+  height: 5px;
+  overflow: visible;
+  fill: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .section-kicker {
+    margin-bottom: 2.75rem;
+  }
+}
+
+[dir="rtl"] .section-kicker {
+  letter-spacing: 0;
 }
 
 /* ---------- text links: a plain underline that takes the accent on hover ---------- */
@@ -275,62 +318,18 @@ body {
   }
 }
 
-/* One field for the whole page. The light lives in the hero and settles
-   before the next section, so the join is space, not a rule or a shadow band. */
+/* One field for the whole page. Grain sits on a flat canvas. */
 .page-ground {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 72% 26rem at 6% -6rem, rgb(255 236 214 / 0.11), transparent 62%),
-    radial-gradient(ellipse 38% 18rem at 100% 32rem, rgb(160 178 194 / 0.07), transparent 66%),
-    linear-gradient(180deg, #161614 0, #161614 5rem, #0c0c0c 46rem, #0c0c0c 100%);
+  background: linear-gradient(180deg, #10141a 0, #10141a 5rem, #0c0c0c 46rem, #0c0c0c 100%);
 }
 
 :root[data-theme="light"] .page-ground {
-  background:
-    radial-gradient(ellipse 68% 24rem at 0% -6rem, rgb(255 255 255 / 0.92), transparent 62%),
-    radial-gradient(ellipse 36% 16rem at 100% 30rem, rgb(20 18 14 / 0.03), transparent 68%),
-    linear-gradient(180deg, #f7f6f3 0, #f7f6f3 5rem, #f2f2f0 46rem, #f2f2f0 100%);
-}
-
-/* Alternating side light. A circle, not a band fitted to the section:
-   its center stays on the section and the falloff continues past it. */
-.section-glow {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  width: min(72vw, 46rem);
-  height: min(72vw, 46rem);
-  transform: translateY(-50%);
-  pointer-events: none;
-  background: radial-gradient(circle, var(--glow) 0%, transparent 68%);
-}
-
-.section-glow-start {
-  inset-inline-start: calc(min(72vw, 46rem) * -0.32);
-}
-
-.section-glow-end {
-  inset-inline-end: calc(min(72vw, 46rem) * -0.32);
-}
-
-.section-glow-warm {
-  --glow: rgb(255 228 196 / 0.16);
-}
-
-.section-glow-cool {
-  --glow: rgb(168 190 210 / 0.15);
-}
-
-:root[data-theme="light"] .section-glow-warm {
-  --glow: rgb(255 226 196 / 0.55);
-}
-
-:root[data-theme="light"] .section-glow-cool {
-  --glow: rgb(186 204 216 / 0.42);
+  background: linear-gradient(180deg, #f5f7fa 0, #f5f7fa 5rem, #f5f7fa 46rem, #f5f7fa 100%);
 }
 
 .page-ground-grain {
@@ -345,18 +344,6 @@ body {
 :root[data-theme="light"] .page-ground-grain {
   opacity: 0.28;
   mix-blend-mode: multiply;
-}
-
-.work-card {
-  background-image:
-    radial-gradient(ellipse 130% 78% at 50% 0%, rgb(255 228 196 / 0.2), transparent 70%),
-    radial-gradient(ellipse 100% 60% at 50% 100%, rgb(160 184 204 / 0.14), transparent 72%);
-}
-
-:root[data-theme="light"] .work-card {
-  background-image:
-    radial-gradient(ellipse 130% 78% at 50% 0%, rgb(255 232 206 / 0.9), transparent 72%),
-    radial-gradient(ellipse 100% 60% at 50% 100%, rgb(186 204 216 / 0.45), transparent 74%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -379,6 +366,156 @@ body {
   }
 }
 
+/* ---------- project card: device-framed cover (photo or placeholder) ---------- */
+.device-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 90% 75% at 50% 110%, var(--accent-soft), transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 55%, var(--line)) 0%, var(--surface-2) 100%);
+}
+
+.device-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(var(--line-strong) 0.6px, transparent 0.6px);
+  background-size: 11px 11px;
+}
+
+.device-frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .device-frame {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.device-laptop {
+  width: min(82%, 22rem);
+  filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.38));
+}
+
+.device-laptop-lid {
+  border-radius: 0.55rem 0.55rem 0.18rem 0.18rem;
+  background: linear-gradient(#2c2c2c, #161616 22%);
+  padding: 0.38rem 0.38rem 0.5rem;
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.device-screen {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #0e1116;
+}
+
+.device-laptop-base {
+  position: relative;
+  height: 0.52rem;
+  margin-inline: -3.5%;
+  border-radius: 0 0 0.35rem 0.35rem;
+  background: linear-gradient(#3a3a3a, #1e1e1e);
+}
+
+.device-laptop-notch {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 18%;
+  height: 0.26rem;
+  transform: translateX(-50%);
+  border-radius: 0 0 0.18rem 0.18rem;
+  background: #0f0f0f;
+}
+
+.device-phone {
+  position: relative;
+  display: flex;
+  width: min(36%, 7.4rem);
+  aspect-ratio: 9 / 18.4;
+  flex-direction: column;
+  border-radius: 1.15rem;
+  background: #141414;
+  padding: 0.55rem 0.32rem 0.42rem;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 16px 28px rgb(0 0 0 / 0.4);
+}
+
+/* Laptop + phone: laptop sits back, phone overlaps in front. */
+.device-frame-both {
+  padding-inline: 6% 10%;
+}
+
+.device-frame-both .device-laptop {
+  width: min(74%, 18.5rem);
+  margin-inline-end: auto;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.32));
+}
+
+.device-frame-both .device-phone {
+  position: absolute;
+  z-index: 2;
+  width: min(24%, 4.85rem);
+  inset-inline-end: 11%;
+  bottom: 7%;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 12px 22px rgb(0 0 0 / 0.45);
+}
+
+.device-phone .device-screen {
+  flex: 1;
+  aspect-ratio: auto;
+  border-radius: 0.28rem;
+}
+
+.device-phone-ear {
+  position: absolute;
+  top: 0.28rem;
+  left: 50%;
+  z-index: 1;
+  width: 28%;
+  height: 0.28rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #0a0a0a;
+}
+
+.device-phone-bar {
+  display: block;
+  width: 32%;
+  height: 0.18rem;
+  margin: 0.32rem auto 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-frame,
+  .group:hover .device-frame {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* ---------- button (one solid style; everything else is a text link) ---------- */
 .btn {
   display: inline-flex;
@@ -395,12 +532,12 @@ body {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: var(--canvas);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
-  background: var(--accent);
+  background: var(--accent-strong);
 }
 
 /* ---------- Persian: Dana for headings, at the same weight as before.

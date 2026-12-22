@@ -31,7 +31,6 @@ export default async function ProjectsPage({
   return (
     <main>
       <section aria-labelledby="projects-label" className="relative">
-        <div aria-hidden className="section-glow section-glow-end section-glow-cool" />
         <div className="relative z-1 mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20 lg:grid lg:grid-cols-[170px_minmax(0,1fr)] lg:gap-10">
           <p id="projects-label" className="eyebrow mb-6 lg:sticky lg:top-24 lg:mb-0 lg:self-start lg:pt-2">
             {t.projects.label}
@@ -44,7 +43,7 @@ export default async function ProjectsPage({
             <p className="mt-6 max-w-2xl text-[17px] leading-8 text-ink-2">{t.projects.intro}</p>
 
             <div className="@container mt-10">
-              <ul className="grid gap-4 @[54rem]:grid-cols-3">
+              <ul className="grid gap-5 @[38rem]:grid-cols-2 @[62rem]:grid-cols-3">
                 {t.projects.items.map((project) => (
                   <li key={project.name} className="flex min-w-0">
                     <ProjectCard project={project} labels={t.projects} locale={locale} />

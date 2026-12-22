@@ -201,7 +201,7 @@ export default async function HrisCaseStudy({
                             className="absolute top-8 bottom-0 inset-s-4 border-s border-dashed border-line-strong"
                           />
                         )}
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-sm font-medium text-canvas">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-mono text-sm font-medium text-on-accent">
                           {i + 1}
                         </span>
                         <div className="min-w-0 pt-1">
