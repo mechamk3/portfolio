@@ -24,7 +24,7 @@ export default function WorkPanel({ t, locale }: PanelProps) {
       </div>
 
       <div className="@container mt-8">
-        <ul className="grid gap-4 @[54rem]:grid-cols-3">
+        <ul className="grid gap-5 @[38rem]:grid-cols-2 @[62rem]:grid-cols-3">
           {items.map((project) => (
             <li key={project.name} className="flex min-w-0">
               <ProjectCard project={project} labels={t.projects} locale={locale} />

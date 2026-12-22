@@ -25,13 +25,13 @@ export default async function Home({
     <main>
       <Hero t={t} />
 
-      <HomeSection id="work" label={t.projects.label} glow="end">
+      <HomeSection id="work" label={t.projects.label}>
         <WorkPanel {...panel} />
       </HomeSection>
-      <HomeSection id="about" label={t.about.label} glow="start">
+      <HomeSection id="about" label={t.about.label}>
         <AboutPanel {...panel} />
       </HomeSection>
-      <HomeSection id="contact" label={t.contact.label} glow="end">
+      <HomeSection id="contact" label={t.contact.label}>
         <ContactPanel {...panel} />
       </HomeSection>
     </main>

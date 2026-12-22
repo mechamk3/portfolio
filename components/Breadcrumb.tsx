@@ -11,7 +11,7 @@ export default function Breadcrumb({ items }: { items: { label: string; href?: s
           <li key={label} className={`flex items-center gap-2 ${href ? "shrink-0" : "min-w-0"}`}>
             {i > 0 && <ChevronIcon className="shrink-0 text-ink-3/70" />}
             {href ? (
-              <Link href={href} className="transition-colors hover:text-ink">
+              <Link href={href} className="transition-colors hover:text-accent">
                 {label}
               </Link>
             ) : (

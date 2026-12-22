@@ -81,9 +81,9 @@ export default function NavLinks({
               <Link
                 href={hrefFor(id)}
                 aria-current={active === id ? "true" : undefined}
-                className={`relative text-sm transition-colors hover:text-ink ${
+                className={`relative text-sm transition-colors hover:text-accent ${
                   active === id
-                    ? "text-ink after:absolute after:inset-x-0 after:-bottom-2 after:h-px after:bg-ink"
+                    ? "text-accent after:absolute after:inset-x-0 after:-bottom-2 after:h-px after:bg-accent"
                     : "text-ink-2"
                 }`}
               >
@@ -121,7 +121,7 @@ export default function NavLinks({
                   href={hrefFor(id)}
                   onClick={() => setOpen(false)}
                   aria-current={active === id ? "true" : undefined}
-                  className={`block py-3.5 text-base ${active === id ? "text-ink" : "text-ink-2"}`}
+                  className={`block py-3.5 text-base ${active === id ? "text-accent" : "text-ink-2"}`}
                 >
                   {label}
                 </Link>
